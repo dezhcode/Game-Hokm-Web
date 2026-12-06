@@ -182,10 +182,11 @@ body:is(.game,.hokm,.divar,.football,.billiard) .gc-ui .btn.btn-light{--bg:var(-
   border-radius:var(--frame-radius,50%);
   background:var(--frame-metal);box-shadow:0 2px 6px #0007,inset 0 0 0 1px #fff3}
 .avatar.hk-frame>span{box-shadow:0 0 0 1px #0009}
-.avatar.hk-frame.timer::before{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+.avatar.hk-frame.timer::before{content:"";position:absolute;inset:-3px;padding:1.5px;border-radius:inherit;pointer-events:none;
   background:conic-gradient(#ffe4aa calc(var(--t,1)*1turn),#c2af8640 0);
-  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));
-  mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px))}
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 :where(:root[data-profile-frame="jade"]) .avatar.hk-frame,.frame-option[data-frame="jade"] .avatar.hk-frame{
   --frame-metal:conic-gradient(from -45deg,#85d5be,#2b7064 14%,#203f3c 22%,#adecdb 25%,#2d7768 35%,#203f3c 47%,#96e0c8 50%,#29635a 62%,#233d3a 73%,#b5efde 75%,#2f7668 87%,#85d5be)}
 :where(:root[data-profile-frame="silver"]) .avatar.hk-frame,.frame-option[data-frame="silver"] .avatar.hk-frame{

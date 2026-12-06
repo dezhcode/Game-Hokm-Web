@@ -40,7 +40,7 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-seat[data-rel="3"]{grid-column:1;grid-row:2;align-self:center}
 .hk-seat[data-rel="1"]{grid-column:3;grid-row:2;align-self:center}
 .hk-seat .avatar{--size:50px;padding:3px}
-.hk-seat b{font-size:13px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-seat b{font-size:13px;font-weight:800;max-width:max(100%,64px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hk-seat em{font-style:normal;font-size:11px;color:rgba(255,255,255,.78);white-space:nowrap}
 .hk-seat em.hk{color:var(--gold)}
 .hk-seat.out{opacity:.55}
@@ -209,6 +209,12 @@ body.hokm .sheet{color:var(--ink)}
 .hk-suitline svg{width:12px;height:12px}
 
 .hk-pick{width:202px;padding:11px;display:grid;gap:8px;pointer-events:auto}
+.hk-center:has(.hk-pick){z-index:5}
+.hk-pile:has(.hk-pick){position:absolute;left:50%;top:50%;translate:-50% -50%}
+@media (max-height:650px){
+  .hk-pile:has(.hk-pick){margin-top:4px}
+  .hk-table:has(.hk-pick) .hk-me{opacity:0;pointer-events:none;visibility:hidden}
+}
 .hk-pick header{display:flex;align-items:center;justify-content:center;gap:7px;text-align:start}
 .hk-pick .pick-cr{width:29px;height:29px;flex:none}
 .hk-pick h2{font:800 15px/21px var(--font-peyda)}
