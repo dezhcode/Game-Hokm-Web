@@ -176,6 +176,25 @@ body:is(.game,.hokm,.divar,.football,.billiard) .gc-ui .btn.btn-light{--bg:var(-
 .avatar .ini{position:absolute;inset:0;display:grid;place-items:center;color:var(--on-fill);font-weight:900;font-size:calc(var(--size) * .4)}
 .avatar.timer{background:conic-gradient(var(--ring) calc(var(--t,1)*360deg),rgba(255,255,255,.55) 0)}
 
+/* قاب‌های پروفایل حکم. حلقهٔ بیرونی فقط نوبت را نشان می‌دهد. */
+.avatar.hk-frame{box-sizing:border-box;padding:3px;isolation:isolate;
+  --frame-metal:conic-gradient(from -60deg,#6d4d2d,#f1d59d 17%,#9a7242 36%,#57402a 60%,#d7ad71 80%,#6d4d2d);
+  border-radius:var(--frame-radius,50%);
+  background:var(--frame-metal);box-shadow:0 2px 6px #0007,inset 0 0 0 1px #fff3}
+.avatar.hk-frame>span{box-shadow:0 0 0 1px #0009}
+.avatar.hk-frame.timer::before{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(#ffe4aa calc(var(--t,1)*1turn),#c2af8640 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px))}
+:where(:root[data-profile-frame="jade"]) .avatar.hk-frame,.frame-option[data-frame="jade"] .avatar.hk-frame{
+  --frame-metal:conic-gradient(from -45deg,#85d5be,#2b7064 14%,#203f3c 22%,#adecdb 25%,#2d7768 35%,#203f3c 47%,#96e0c8 50%,#29635a 62%,#233d3a 73%,#b5efde 75%,#2f7668 87%,#85d5be)}
+:where(:root[data-profile-frame="silver"]) .avatar.hk-frame,.frame-option[data-frame="silver"] .avatar.hk-frame{
+  --frame-radius:31%;--frame-metal:linear-gradient(145deg,#f1f8fe,#a5b6c8 25%,#48586d 42%,#c0d0e0 67%,#5f6e86 88%,#99a9b9)}
+.frame-option[data-frame="brass"] .avatar.hk-frame{
+  --frame-radius:50%;
+  --frame-metal:conic-gradient(from -60deg,#6d4d2d,#f1d59d 17%,#9a7242 36%,#57402a 60%,#d7ad71 80%,#6d4d2d)}
+.frame-option[data-frame="jade"] .avatar.hk-frame{--frame-radius:50%}
+
 /* ---------- ردیف فهرست ---------- */
 .list{display:grid;gap:var(--space-2);list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-lg);background:var(--surface-sunk);min-height:58px}

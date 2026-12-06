@@ -45,6 +45,14 @@
 .hk-settings label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
 .hk-settings select{border:1px solid var(--line);border-radius:12px;padding:7px;color:var(--ink);background:var(--surface-sunk);font:inherit}
 
+.frame-picker{margin:12px 0 0;padding:0;border:0}
+.frame-picker legend{margin-bottom:6px;font-size:13px;font-weight:800}
+.frame-picker>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.frame-option{min-width:0;display:grid;justify-items:center;gap:8px;padding:10px 2px 7px;
+  border:1px solid var(--line);border-radius:13px;background:var(--surface-sunk);color:var(--ink);font-size:11.5px;font-weight:700}
+.frame-option[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.frame-option .avatar{--size:43px}
+
 /* انتخاب ظاهر میز و ورق در لابی Obour. */
 .hs-layer{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:12px;overflow-y:auto;color:var(--ink);background:var(--ground);
   padding:calc(10px + var(--sa-t,0px) + var(--csa-t,0px)) 16px calc(16px + max(var(--sa-env-b),var(--sa-b,0px)));animation:hs-in .25s ease-out}

@@ -20,12 +20,13 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-score .tm b small{font-size:12px;font-weight:600;color:rgba(255,255,255,.6)}
 .hk-score .tm em{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.72)}
 .hk-trump{display:flex;flex-direction:column;align-items:center;gap:2px}
-.hk-trump .disc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 3px var(--gold)}
+.hk-trump .disc{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fff7e2,#e3d3b3);
+  box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px #9d7b4c,0 3px 8px #0007}
 .hk-trump .disc svg{width:21px;height:21px}
-.hk-trump .disc.unset{background:transparent;box-shadow:none;border:2px dashed rgba(255,255,255,.5);color:rgba(255,255,255,.7);font-weight:800}
+.hk-trump .disc.unset{background:transparent;box-shadow:none;border:1px solid rgba(255,255,255,.32);color:rgba(255,255,255,.7);font-weight:800}
 .hk-trump small{font-size:10px;font-weight:600;color:rgba(255,255,255,.82)}
-.hk-trump .disc.pop{animation:hk-pop .6s cubic-bezier(.2,1.6,.4,1)}
-@keyframes hk-pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.hk-trump .disc.pop{animation:hk-settle .24s ease-out}
+@keyframes hk-settle{from{transform:scale(.94);opacity:.84}}
 
 /* صفحه بازی */
 .hk-page{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--space-2);
@@ -43,9 +44,13 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-seat em{font-style:normal;font-size:11px;color:rgba(255,255,255,.78);white-space:nowrap}
 .hk-seat em.hk{color:var(--gold)}
 .hk-seat.out{opacity:.55}
-.hk-crown{position:absolute;top:-4px;right:calc(50% - 32px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 2px var(--felt);z-index:2}
-.hk-crown svg{width:13px;height:13px}
-.hk-seat .avatar.timer{background:conic-gradient(var(--gold) calc(var(--t,1)*360deg),rgba(255,255,255,.2) 0);transition:--t .25s linear}
+.hk-portrait{position:relative;display:inline-grid;flex:none;place-items:center;vertical-align:middle}
+.hk-crest{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #0009);pointer-events:none}
+.hk-portrait .hk-crown{position:absolute;top:-3px;right:-5px;width:25px;height:25px;z-index:2;visibility:hidden}
+.hk-portrait.crowned .hk-crown{visibility:visible}
+.hk-mb .hk-portrait .hk-crown{width:23px;height:23px;right:-5px;top:-4px}
+.hk-seat[data-rel="2"] .hk-portrait .avatar{outline:1px solid #78b49f}
+.hk-seat .avatar.hk-frame.timer{background:var(--frame-metal);transition:--t .25s linear}
 
 .hk-center{grid-column:2;grid-row:2;position:relative;align-self:stretch;display:grid;place-items:center;direction:rtl}
 .hk-pile{position:relative;width:206px;height:236px;transform:scale(var(--pile,1));transform-origin:50% 50%}
@@ -60,16 +65,6 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-tip{position:absolute;z-index:50;top:-34px;left:0;right:0;margin:0 auto;width:max-content;max-width:100%;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.28);font-size:11.5px;font-weight:600;color:#FFE08F;white-space:nowrap}
 .hk-wait{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.88)}
 .hk-wait .spinner{border-color:rgba(255,255,255,.25);border-top-color:#fff}
-
-/* انتخاب حکم (حاکم) */
-.hk-pick{width:204px;box-sizing:border-box;padding:10px 12px 10px;border-radius:22px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;animation:pop-in .22s ease-out;z-index:20}
-.hk-pick h2{font-size:17px;line-height:24px;font-weight:800;font-family:var(--font-peyda)}
-.hk-pick p{font-size:11.5px;line-height:18px;color:rgba(255,255,255,.8)}
-.hk-pick .suits{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-.hk-pick .suits button{height:50px;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:800}
-.hk-pick .suits button svg{width:24px;height:24px}
-.hk-pick .suits button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold)}
-.hk-pick .ok{width:100%;min-height:42px;--bg:var(--gold);--fg:var(--gold-ink);--edge:rgba(0,0,0,.3);font-size:15px}
 
 /* نوار من: نوبت، زمان، راهنما. پایین سمت راست با فاصله ثابت از دیواره میز؛ سمت چپ همان ردیف
    دکمه «چت کن» است و جایش از پیش کنار گذاشته شده تا روی هم نیفتند (در هر عرضی) */
@@ -180,62 +175,60 @@ body.hokm .sheet{color:var(--ink)}
 .hk-pile .hk-back.deck{box-shadow:2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.25),0 8px 16px rgba(0,0,0,.35)}
 .hk-pile .hk-card.drawn{transition:filter .25s}
 .hk-pile .hk-card.dim{filter:brightness(.6) saturate(.6)}
-.hk-pile .hk-card.ace{box-shadow:0 0 0 3px var(--gold);animation:hk-ace .8s ease-in-out infinite alternate}
-@keyframes hk-ace{to{box-shadow:0 0 0 5px var(--gold)}}
+.hk-pile .hk-card.ace{box-shadow:0 0 0 1px #ffe4a8,0 0 0 3px #ab8157,0 7px 18px #000a}
 .hk-stage{position:absolute;inset:0;display:grid;place-items:center;z-index:60;pointer-events:none}
-.hk-crowned{position:relative;width:176px;box-sizing:border-box;padding:16px 10px 12px;border-radius:22px;background:rgba(8,38,22,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  box-shadow:inset 0 0 0 1.5px rgba(245,196,81,.75);display:grid;justify-items:center;gap:5px;text-align:center;animation:hk-rise .55s cubic-bezier(.2,1.4,.4,1) both}
-.hk-crowned::before{content:"";position:absolute;left:50%;top:44px;width:260px;height:260px;margin:-130px;border-radius:50%;z-index:-1;
-  background:repeating-conic-gradient(rgba(245,196,81,.24) 0 9deg,transparent 9deg 18deg);
-  -webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:hk-spin 7s linear infinite}
-.hk-crowned .kick+.who{margin-top:16px}
-.hk-crowned .kick{font-size:11px;font-weight:700;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9)}
-.hk-crowned b{font-size:16px;line-height:22px;font-weight:800;color:#FFE08F}
-.hk-crowned small{font-size:11.5px;line-height:17px;color:rgba(255,255,255,.82)}
-.who{position:relative;display:inline-grid;place-items:center}
-.who .avatar{--size:56px}
-.who .cr{position:absolute;top:-15px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 2px #0c3a22;animation:hk-bob 1.1s ease-in-out infinite alternate}
-.who .cr svg{width:16px;height:16px}
-@keyframes hk-bob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-4px) rotate(6deg)}}
-@keyframes hk-rise{from{opacity:0;transform:scale(.6) translateY(16px)}}
-@keyframes hk-spin{to{transform:rotate(360deg)}}
-.hk-flycrown{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 3px rgba(0,0,0,.18);z-index:40}
-.hk-flycrown svg{width:19px;height:19px}
+.hk-ceremony{position:relative;box-sizing:border-box;isolation:isolate;text-align:center;color:#fff4de;
+  animation:hk-ceremony-in .28s cubic-bezier(.2,.8,.2,1) both}
+.hk-ceremony::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 0%,#332c22,#151a1b 67%,#121617);
+  border:1px solid #867251;box-shadow:inset 0 0 0 3px #101414a0,0 10px 24px #0006}
+.hk-ceremony::after{content:"";position:absolute;top:0;left:25%;right:25%;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,#ffe8b1 50%,transparent);
+  animation:hk-sheen .66s .16s ease-out both}
+@keyframes hk-ceremony-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes hk-sheen{from{opacity:0;transform:scaleX(.2)}}
+.hk-crowned,.hk-choosing,.hk-reveal{width:172px;padding:13px 10px;display:grid;justify-items:center;gap:6px}
+.hk-crowned .kick{font-size:11.5px;font-weight:700;color:#e3cda8}
+.hk-investiture{position:relative;display:grid;place-items:center;margin-top:3px;padding:5px 15px 3px 0}
+.hk-investiture::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(ellipse,#ad8b4942,transparent 71%)}
+.hk-investiture .avatar,.hk-choosing .avatar{--size:55px}
+.hk-investiture .hk-seal{position:absolute;right:-7px;top:-3px;width:31px;height:31px;
+  animation:hk-seal-set .35s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hk-seal-set{from{opacity:0;transform:translateY(-7px) scale(1.13) rotate(-8deg)}}
+.hk-crowned b,.hk-reveal b{font:800 17px/24px var(--font-peyda)}
+.hk-crowned small,.hk-reveal small{font-size:12px;line-height:18px;color:#d4cbba}
+.hk-stage.leaving .hk-seal{visibility:hidden}
+.hk-stage.leaving .hk-ceremony{animation:hk-ceremony-out .23s ease both}
+@keyframes hk-ceremony-out{to{opacity:0;transform:translateY(-3px)}}
+.hk-flycrown{z-index:40}
 
-.hk-choosing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:hk-rise .45s ease-out both}
-.hk-orbit{position:relative;width:136px;height:136px;display:grid;place-items:center;margin-bottom:2px}
-.hk-orbit::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.28)}
-.hk-orbit .ring{position:absolute;inset:0;animation:hk-spin 6s linear infinite}
-.hk-orbit .ring>span{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff;display:grid;place-items:center;
-  animation:hk-spin 6s linear infinite reverse,hk-think 2.4s ease-in-out infinite}
-.hk-orbit .ring>span svg{width:21px;height:21px}
-.hk-orbit .ring .o0{left:50%;top:14px}.hk-orbit .ring .o1{left:calc(100% - 14px);top:50%;animation-delay:0s,.6s}
-.hk-orbit .ring .o2{left:50%;top:calc(100% - 14px);animation-delay:0s,1.2s}.hk-orbit .ring .o3{left:14px;top:50%;animation-delay:0s,1.8s}
-@keyframes hk-think{0%,70%,100%{box-shadow:0 0 0 0 var(--gold)}20%{box-shadow:0 0 0 3px var(--gold)}}
-.hk-choosing b{font-size:14px;line-height:20px;font-weight:800}
-.hk-choosing small{font-size:11.5px;line-height:17px;color:rgba(255,255,255,.75);max-width:196px}
-.hk-dots::after{content:"";display:inline-block;width:1.2em;text-align:start;animation:hk-dots 1.2s steps(4,end) infinite}
-@keyframes hk-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.hk-choosing{padding-top:17px}
+.hk-choosing b{font:800 14px/21px var(--font-peyda)}
+.hk-suitline{display:flex;gap:11px;margin-top:3px;padding:6px 12px;border-top:1px solid #c5a77e55;color:#d5bb90;direction:ltr}
+.hk-suitline svg{width:12px;height:12px}
 
-.hk-pick .pick-cr{width:30px;height:30px;margin-bottom:-4px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:none;animation:hk-bob 1.1s ease-in-out infinite alternate}
-.hk-pick .pick-cr svg{width:20px;height:20px}
-.hk-pick .suits button{animation:hk-rise .4s cubic-bezier(.2,1.4,.4,1) both}
-.hk-pick .suits button:nth-child(2){animation-delay:.06s}.hk-pick .suits button:nth-child(3){animation-delay:.12s}.hk-pick .suits button:nth-child(4){animation-delay:.18s}
-.hk-pick .suits button[aria-pressed="true"]{transform:translateY(-2px) scale(1.04)}
+.hk-pick{width:202px;padding:11px;display:grid;gap:8px;pointer-events:auto}
+.hk-pick header{display:flex;align-items:center;justify-content:center;gap:7px;text-align:start}
+.hk-pick .pick-cr{width:29px;height:29px;flex:none}
+.hk-pick h2{font:800 15px/21px var(--font-peyda)}
+.hk-pick p{font-size:11px;line-height:16px;color:#d4cbba}
+.hk-pick .suits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.hk-pick .suits button{min-height:max(44px,calc(44px / var(--pile,1)));border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid #af9a78;background:#f0e5cf;color:#251e18;font-size:12px;font-weight:800}
+.hk-pick .suits button svg{width:19px;height:19px}
+.hk-pick .suits button[aria-pressed="true"]{background:#ffdf9f;border-color:#fff2c9;box-shadow:inset 0 0 0 1.5px #684a27}
+.hk-pick .suits button:focus-visible{outline:2px solid #fff4d8;outline-offset:2px}
+.hk-pick .ok{min-height:40px;border-radius:9px;--bg:#e6c58d;--fg:#251b11;--edge:#8b6a45;font-size:13px}
+.hk-pick .ok:disabled{opacity:.55}
 
-.hk-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.hk-reveal .rays{position:absolute;left:50%;top:42%;width:320px;height:320px;margin:-160px;border-radius:50%;
-  background:repeating-conic-gradient(rgba(245,196,81,.3) 0 9deg,transparent 9deg 18deg);
-  -webkit-mask:radial-gradient(circle,#000 16%,transparent 66%);mask:radial-gradient(circle,#000 16%,transparent 66%);animation:hk-spin 9s linear infinite,hk-fade .5s ease-out both}
-@keyframes hk-fade{from{opacity:0}}
-.hk-reveal .big{position:relative;width:108px;height:108px;border-radius:50%;background:#fff;display:grid;place-items:center;
-  box-shadow:0 0 0 5px var(--gold)}
-.hk-reveal .big svg{width:62px;height:62px}
-.hk-reveal .big::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--gold);animation:hk-ring 1.1s ease-out .35s 2 both}
-@keyframes hk-ring{from{transform:scale(1);opacity:1}to{transform:scale(1.9);opacity:0}}
-.hk-reveal b{position:relative;margin-top:8px;font-size:23px;line-height:30px;font-weight:800;color:#FFE08F;animation:hk-rise .5s .3s both}
-.hk-reveal small{position:relative;font-size:12px;color:rgba(255,255,255,.88);animation:hk-rise .5s .4s both}
-@media (prefers-reduced-motion:reduce){.hk-orbit .ring,.hk-orbit .ring>span,.hk-crowned::before,.hk-reveal .rays,.who .cr,.hk-pick .pick-cr{animation:none}}
+.hk-reveal .big{position:relative;display:grid;place-items:center;width:57px;height:57px;border-radius:16px;
+  background:linear-gradient(145deg,#fff7e2,#e3d3b3);box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px #9d7b4c,0 5px 12px #0007}
+.hk-reveal .big svg{width:32px;height:32px}
+.hk-reveal.depart::before,.hk-reveal.depart::after,.hk-reveal.depart :is(b,small){opacity:0;transition:opacity .2s ease}
+@media (prefers-reduced-motion:reduce){
+  .hk-ceremony,.hk-ceremony::after,.hk-investiture .hk-seal,.hk-trump .disc.pop{animation:none}
+}
 
 /* ---------- صفحه پایان بازی ----------
    به سبک جعبهٔ لابی: سر صفحه «در جعبه» است (ماهوت میز خود بازیکن، مدال، نور چرخان و ریزش خال ها)،
