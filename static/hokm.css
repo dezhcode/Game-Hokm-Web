@@ -218,7 +218,7 @@ body.hokm .sheet{color:var(--ink)}
 .hk-investiture{position:relative;display:grid;place-items:center;margin-top:3px;padding:5px 15px 3px 0}
 .hk-investiture::before{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(ellipse,color-mix(in srgb,var(--hk-accent) 20%,transparent),transparent 71%)}
-.hk-investiture .avatar,.hk-choosing .avatar{--size:55px}
+.hk-investiture .avatar{--size:55px}
 .hk-investiture .hk-seal{position:absolute;right:-7px;top:-3px;width:31px;height:31px;
   animation:hk-seal-set .35s .12s cubic-bezier(.2,.7,.2,1) both}
 @keyframes hk-seal-set{from{opacity:0;transform:translateY(-7px) scale(1.13) rotate(-8deg)}}
@@ -229,17 +229,33 @@ body.hokm .sheet{color:var(--ink)}
 @keyframes hk-ceremony-out{to{opacity:0;transform:translateY(-3px)}}
 .hk-flycrown{z-index:40}
 
-.hk-choosing{padding-top:17px}
+.hk-choosing{padding:9px 10px 12px;gap:4px}
 .hk-choosing b{font:800 14px/21px var(--font-peyda)}
-.hk-suitline{display:flex;gap:11px;margin-top:3px;padding:6px 12px;border-top:1px solid var(--hk-border);color:var(--hk-accent);direction:ltr}
-.hk-suitline svg{width:12px;height:12px}
+.hk-orbit{--orbit-time:6.8s;position:relative;display:grid;place-items:center;
+  width:118px;height:118px;direction:ltr}
+.hk-orbit::before,.hk-orbit-track::before{content:"";position:absolute;inset:12px;border:1px solid var(--hk-border);border-radius:50%}
+.hk-orbit .avatar{--size:48px}
+.hk-orbit .hk-crown{top:-5px;left:50%;right:auto;translate:-50% 0;width:19px;height:19px}
+.hk-orbit-track{position:absolute;inset:0;animation:hk-orbit-turn var(--orbit-time) linear infinite}
+.hk-orbit-track::before{border-color:var(--hk-accent) transparent var(--hk-accent) transparent;
+  transform:rotate(28deg);opacity:.64}
+.hk-orbit-slot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px}
+.hk-orbit-slot:nth-child(1){left:50%;top:12px}
+.hk-orbit-slot:nth-child(2){left:calc(100% - 12px);top:50%}
+.hk-orbit-slot:nth-child(3){left:50%;top:calc(100% - 12px)}
+.hk-orbit-slot:nth-child(4){left:12px;top:50%}
+.hk-orbit-sign{width:100%;height:100%;display:grid;place-items:center;box-sizing:border-box;
+  background:var(--hk-paper);border:1px solid var(--hk-border);border-radius:8px;box-shadow:0 2px 6px #0007;
+  animation:hk-orbit-turn var(--orbit-time) linear infinite reverse}
+.hk-orbit-sign svg{width:15px;height:15px}
+@keyframes hk-orbit-turn{to{transform:rotate(1turn)}}
 
 .hk-pick{width:230px;padding:11px;display:grid;gap:8px;pointer-events:auto}
-.hk-center:has(.hk-pick){z-index:5}
-.hk-pile:has(.hk-pick){position:absolute;left:50%;top:50%;translate:-50% -50%}
+.hk-center:has(.hk-pick,.hk-choosing,.hk-reveal){z-index:5}
+.hk-pile:has(.hk-pick,.hk-choosing,.hk-reveal){position:absolute;left:50%;top:50%;translate:-50% -50%}
 @media (max-height:650px){
   .hk-pile:has(.hk-pick){margin-top:clamp(-20px,calc(28dvh - 165px),4px)}
-  .hk-table:has(.hk-pick) .hk-me{opacity:0;pointer-events:none;visibility:hidden}
+  .hk-table:has(.hk-pick,.hk-choosing,.hk-reveal) .hk-me{opacity:0;pointer-events:none;visibility:hidden}
 }
 @media (max-height:580px){.hk-pick{padding:9px;gap:6px}}
 .hk-pick header{display:flex;align-items:center;gap:8px;text-align:start;padding-inline:1px}
@@ -250,14 +266,16 @@ body.hokm .sheet{color:var(--ink)}
   font-size:10px;color:var(--hk-quiet);text-align:start}
 .hk-pick-ranks{display:flex;justify-content:flex-end;gap:3px}
 .hk-pick-rank{min-width:24px;height:21px;padding-inline:2px;box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;gap:1px;
-  border-radius:4px;background:var(--hk-paper);color:#15252d;font:750 11px/1 system-ui}
+  border-radius:4px;background:var(--hk-paper);color:#15252d;font:750 11px/1 system-ui;
+  transition:background-color .17s ease,opacity .17s ease}
 .hk-pick-rank svg{width:9px;height:9px}
 .hk-pick-rank.muted{opacity:.55}
 .hk-pick-rank.selected{outline:1px solid var(--hk-accent);outline-offset:1px;background:var(--hk-accent)}
 .hk-pick .suits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .hk-suit-tile{min-height:max(49px,calc(44px / var(--pile,1)));position:relative;display:grid;
   grid-template-columns:26px minmax(0,1fr);align-items:center;gap:5px;text-align:start;padding:4px;
-  border-radius:9px;border:1px solid var(--hk-border);background:var(--hk-raised);color:var(--hk-paper)}
+  border-radius:9px;border:1px solid var(--hk-border);background:var(--hk-raised);color:var(--hk-paper);
+  transition:background-color .17s ease,border-color .17s ease}
 .hk-suit-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--hk-paper)}
 .hk-suit-icon svg{width:17px;height:17px}
 .hk-suit-copy{display:grid;gap:1px}
@@ -268,17 +286,27 @@ body.hokm .sheet{color:var(--ink)}
 .hk-suit-tile[aria-pressed="true"]{border-color:var(--hk-accent);background:color-mix(in srgb,var(--hk-accent) 18%,var(--hk-raised));
   box-shadow:inset 0 0 0 1px var(--hk-accent)}
 .hk-suit-tile[aria-pressed="true"] .hk-suit-check{display:block}
+.hk-suit-tile[aria-pressed="true"] .hk-suit-icon svg{animation:hk-suit-select .26s ease-out}
+@keyframes hk-suit-select{0%{transform:scale(.8)}65%{transform:scale(1.13)}}
 .hk-suit-tile:focus-visible{outline:2px solid var(--hk-paper);outline-offset:2px}
 .hk-pick .ok{min-height:max(39px,calc(42px / var(--pile,1)));border-radius:9px;
   --bg:var(--hk-accent);--fg:var(--hk-accent-ink);--edge:var(--hk-border);font-size:13px}
 .hk-pick .ok:disabled{opacity:.55}
 
+.hk-reveal{animation:hk-reveal-in .24s ease-out both}
+@keyframes hk-reveal-in{from{opacity:0}}
 .hk-reveal .big{position:relative;display:grid;place-items:center;width:57px;height:57px;border-radius:16px;
   background:linear-gradient(145deg,#fff,var(--hk-paper));box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px var(--hk-border),0 5px 12px #0007}
 .hk-reveal .big svg{width:32px;height:32px}
+.hk-reveal .big::after{content:"";position:absolute;inset:-1px;border:1px solid var(--hk-accent);
+  border-radius:inherit;pointer-events:none;animation:hk-suit-arrive .42s .36s ease-out both}
+@keyframes hk-suit-arrive{0%{opacity:0;transform:scale(1)}20%{opacity:.7}100%{opacity:0;transform:scale(1.21)}}
 .hk-reveal.depart::before,.hk-reveal.depart::after,.hk-reveal.depart :is(b,small){opacity:0;transition:opacity .2s ease}
 @media (prefers-reduced-motion:reduce){
-  .hk-ceremony,.hk-ceremony::after,.hk-investiture .hk-seal,.hk-trump .disc.pop{animation:none}
+  .hk-ceremony,.hk-ceremony::after,.hk-investiture .hk-seal,.hk-trump .disc.pop,
+  .hk-orbit-track,.hk-orbit-sign,.hk-suit-tile[aria-pressed="true"] .hk-suit-icon svg,.hk-reveal .big::after{animation:none}
+  .hk-reveal .big::after{opacity:0}
+  .hk-pick-rank,.hk-suit-tile{transition:none}
 }
 
 /* ---------- صفحه پایان بازی ----------
