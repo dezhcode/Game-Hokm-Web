@@ -1,2 +1,5 @@
-# Game-Hokm-Web
-Playable web build of Hokm for GitHub Pages.
+# حکم آفلاین
+
+نسخهٔ قابل‌بازی حکم چهارنفره با سه ربات روی GitHub Pages.
+
+[اجرای نسخهٔ وب](https://dezhcode.github.io/Game-Hokm-Web/)

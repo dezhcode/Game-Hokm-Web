@@ -1,0 +1,17 @@
+{
+  "id": "./index.html",
+  "name": "حکم آفلاین · آس و تاس",
+  "short_name": "حکم آفلاین",
+  "description": "حکم چهارنفره با سه ربات",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#164735",
+  "theme_color": "#164735",
+  "icons": [
+    { "src": "static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

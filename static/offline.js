@@ -1,0 +1,1 @@
+!navigator.userAgent.includes("GameHokmAndroid/")&&window.isSecureContext&&"file:"!==location.protocol&&"serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
