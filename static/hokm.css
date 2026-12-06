@@ -238,9 +238,10 @@ body.hokm .sheet{color:var(--ink)}
 .hk-center:has(.hk-pick){z-index:5}
 .hk-pile:has(.hk-pick){position:absolute;left:50%;top:50%;translate:-50% -50%}
 @media (max-height:650px){
-  .hk-pile:has(.hk-pick){margin-top:4px}
+  .hk-pile:has(.hk-pick){margin-top:clamp(-20px,calc(28dvh - 165px),4px)}
   .hk-table:has(.hk-pick) .hk-me{opacity:0;pointer-events:none;visibility:hidden}
 }
+@media (max-height:580px){.hk-pick{padding:9px;gap:6px}}
 .hk-pick header{display:flex;align-items:center;gap:8px;text-align:start;padding-inline:1px}
 .hk-pick .pick-cr{width:27px;height:27px}
 .hk-pick h2{font:800 15px/21px var(--font-peyda)}
