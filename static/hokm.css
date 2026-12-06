@@ -1,7 +1,15 @@
 /* حکم: میز سبز مدرن، ورق «درشت‌خوان» (عدد و نماد بزرگ بالا سمت راست)، دست بادبزنی و
    برگ های هر دور روی هم وسط میز. طرح: صفحه طراحی «حکم AsoTas». */
 html:has(body.hokm){overflow:hidden}
-body.hokm{--felt:#1A7A47;--gold:#F5C451;--gold-ink:#3A2A00;--red:#D62839;--black:#1C2230;
+:is(body.hokm,.frame-picker){
+  --hk-accent:color-mix(in srgb,var(--f1,#31684b) 43%,#edfff8);
+  --hk-accent-ink:color-mix(in srgb,var(--f3,#081e15) 70%,#06090e);
+  --hk-surface:color-mix(in srgb,var(--f3,#081e15) 64%,#080d12);
+  --hk-raised:color-mix(in srgb,var(--f2,#1a4934) 47%,var(--hk-surface));
+  --hk-border:color-mix(in srgb,var(--hk-accent) 33%,var(--hk-surface));
+  --hk-paper:color-mix(in srgb,var(--hk-accent) 18%,#f8fbff);
+  --hk-quiet:#c8d6dd}
+body.hokm{--felt:#1A7A47;--red:#D62839;--black:#1C2230;
   margin:0;height:100vh;height:var(--app-h,100dvh);overflow:hidden;display:flex;flex-direction:column;color:#fff;
   background:radial-gradient(120% 80% at 50% 30%,var(--f2) 0%,var(--f3) 60%,#050a07 130%) fixed;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -15,13 +23,17 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-score{flex:1;min-width:0;height:62px;display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);align-items:center;border-radius:20px;background:rgba(0,0,0,.22)}
 .hk-score .tm{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
 .hk-score .tm span{font-size:11px;font-weight:600;color:rgba(255,255,255,.8)}
-.hk-score .tm.us span{color:var(--gold)}
+.hk-score .tm.us span{color:var(--hk-accent)}
 .hk-score .tm b{font-size:21px;font-weight:800}
 .hk-score .tm b small{font-size:12px;font-weight:600;color:rgba(255,255,255,.6)}
 .hk-score .tm em{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.72)}
+.hk-round-track{display:flex;gap:3px;direction:rtl;margin-top:1px}
+.hk-round-track i{width:7px;height:2px;border-radius:4px;background:#d9ece83d}
+.hk-round-track i.on{background:#e2ecf0}
+.hk-score .us .hk-round-track i.on{background:var(--hk-accent)}
 .hk-trump{display:flex;flex-direction:column;align-items:center;gap:2px}
-.hk-trump .disc{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fff7e2,#e3d3b3);
-  box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px #9d7b4c,0 3px 8px #0007}
+.hk-trump .disc{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,var(--hk-paper));
+  box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px var(--hk-border),0 3px 8px #0007}
 .hk-trump .disc svg{width:21px;height:21px}
 .hk-trump .disc.unset{background:transparent;box-shadow:none;border:1px solid rgba(255,255,255,.32);color:rgba(255,255,255,.7);font-weight:800}
 .hk-trump small{font-size:10px;font-weight:600;color:rgba(255,255,255,.82)}
@@ -42,10 +54,16 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-seat .avatar{--size:50px;padding:3px}
 .hk-seat b{font-size:13px;font-weight:800;max-width:max(100%,64px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hk-seat em{font-style:normal;font-size:11px;color:rgba(255,255,255,.78);white-space:nowrap}
-.hk-seat em.hk{color:var(--gold)}
+.hk-seat em.hk{color:var(--hk-accent)}
 .hk-seat.out{opacity:.55}
 .hk-portrait{position:relative;display:inline-grid;flex:none;place-items:center;vertical-align:middle}
-.hk-crest{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #0009);pointer-events:none}
+.hk-crest{display:inline-grid;place-items:center;isolation:isolate;position:relative;flex:none;color:var(--hk-accent);
+  pointer-events:none;--crest-cut:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);
+  filter:drop-shadow(0 2px 3px #000a)}
+.hk-crest::before,.hk-crest::after{content:"";position:absolute;z-index:-1;inset:0;clip-path:var(--crest-cut)}
+.hk-crest::before{background:linear-gradient(135deg,var(--hk-paper),var(--hk-border) 52%,var(--hk-accent))}
+.hk-crest::after{inset:1.5px;background:linear-gradient(150deg,var(--hk-raised),var(--hk-surface))}
+.hk-crest svg{display:block;width:67%;height:67%}
 .hk-portrait .hk-crown{position:absolute;top:-3px;right:-5px;width:25px;height:25px;z-index:2;visibility:hidden}
 .hk-portrait.crowned .hk-crown{visibility:visible}
 .hk-mb .hk-portrait .hk-crown{width:23px;height:23px;right:-5px;top:-4px}
@@ -59,10 +77,18 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
    جابه جایی با translate و rotate، پس transform برگ دست نمی خورد */
 .hk-pile .hk-card.tc{touch-action:none;cursor:grab;will-change:translate,rotate}
 .hk-pile .hk-card.tc.held{cursor:grabbing}
-.hk-pile .hk-card.win{box-shadow:0 0 0 3px var(--gold),0 10px 20px rgba(0,0,0,.4)}
-.hk-pile .hk-card .crown{position:absolute;z-index:4;top:-1px;right:-1px;width:24px;height:24px;border-radius:0 0 0 10px;display:grid;place-items:center;background:var(--gold)}
+.hk-pile .hk-card.win{box-shadow:0 0 0 3px var(--hk-accent),0 10px 20px rgba(0,0,0,.4)}
+.hk-pile .hk-card .crown{position:absolute;z-index:4;top:-1px;right:-1px;width:24px;height:24px;border-radius:0 0 0 10px;display:grid;place-items:center;background:var(--hk-accent)}
 .hk-pile .hk-card .crown svg{width:14px;height:14px}
-.hk-tip{position:absolute;z-index:50;top:-34px;left:0;right:0;margin:0 auto;width:max-content;max-width:100%;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.28);font-size:11.5px;font-weight:600;color:#FFE08F;white-space:nowrap}
+.hk-tip{position:absolute;z-index:50;top:-29px;left:0;right:0;margin-inline:auto;width:max-content;max-width:100%;
+  display:flex;align-items:center;gap:7px;padding:4px 8px;border-radius:10px;pointer-events:none;
+  color:var(--hk-paper);background:var(--hk-surface);border:1px solid var(--hk-border);
+  font-size:11.5px;font-weight:650;white-space:nowrap;box-shadow:0 3px 8px #0006}
+.hk-led,.hk-front{display:inline-flex;align-items:center;gap:4px}
+.hk-led svg{width:14px;height:14px;padding:2px;background:var(--hk-paper);border-radius:4px}
+.hk-front{padding-inline-start:7px;border-inline-start:1px solid var(--hk-border);color:var(--hk-accent)}
+.hk-front .uname{max-width:54px;overflow:hidden;text-overflow:ellipsis}
+
 .hk-wait{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.88)}
 .hk-wait .spinner{border-color:rgba(255,255,255,.25);border-top-color:#fff}
 
@@ -75,13 +101,13 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-mb{position:relative;display:flex;align-items:center;gap:10px;direction:rtl;min-width:0;max-width:100%;box-sizing:border-box;
   padding:6px;padding-inline-end:18px;border-radius:999px;color:#fff;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:box-shadow .2s,background .2s}
 .hk-mb.solo{padding-inline-start:18px;min-height:44px}
-.hk-mb.mine{background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1.5px rgba(245,196,81,.75)}
+.hk-mb.mine{background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hk-accent) 72%,transparent)}
 .hk-mb .avatar{--size:44px;padding:3px;flex:none}
 .hk-mb .txt{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:start}
 .hk-mb .txt b{display:block;font-size:14.5px;line-height:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hk-mb .txt>span{font-size:12px;line-height:17px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* زمان نوبت: نشان کوچک روی لبه بالای جعبه (جای افقی نمی گیرد) */
-.hk-mb .clock{position:absolute;top:-10px;inset-inline-end:16px;padding:0 9px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-size:11.5px;line-height:20px;font-weight:800}
+.hk-mb .clock{position:absolute;top:-10px;inset-inline-end:16px;padding:0 9px;border-radius:999px;background:var(--hk-accent);color:var(--hk-accent-ink);font-size:11.5px;line-height:20px;font-weight:800}
 .hk-mb .clock:empty{display:none}
 /* دکمه گفتگو: آیکون و «چت کن»، هم ردیف و هم قد نوار من، با همان فاصله از دیواره */
 .hk-chat{position:absolute;left:calc(8px + var(--wall));bottom:22px;z-index:3;width:auto;height:44px;padding:0 12px 0 16px;border-radius:22px;
@@ -127,7 +153,7 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-stack{position:absolute;width:60px;height:60px;z-index:1;pointer-events:none}
 /* زدن روی دسته = دیدن دست قبل (hokm.js) */
 .hk-stack:not(:empty){pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
-.hk-stack:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hk-stack:focus-visible{outline:2px solid var(--hk-accent);outline-offset:4px}
 .hk-stack.us{left:12px;bottom:76px}
 .hk-stack.them{right:12px;top:12px}
 .hk-stack .hk-back{font-size:30px;left:15px;top:9px}
@@ -151,14 +177,14 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 .hk-res .ic svg{width:34px;height:34px}
 .hk-res h2{font-size:22px;line-height:30px;font-weight:800}
 .hk-res p{font-size:13.5px;color:var(--ink-muted)}
-.hk-res .kot{padding:2px 12px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-size:13px;font-weight:800}
+.hk-res .kot{padding:2px 12px;border-radius:999px;background:var(--hk-accent);color:var(--hk-accent-ink);font-size:13px;font-weight:800}
 .hk-bars{width:100%;display:grid;gap:10px;margin-top:var(--space-1)}
 .hk-bar{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800}
 .hk-bar>span{width:38px;text-align:start}
 .hk-bar>b{width:26px}
 .hk-bar .seg7{flex:1;display:grid;gap:4px;direction:rtl}
 .hk-bar .seg7 i{height:10px;border-radius:5px;background:rgba(255,255,255,.12)}
-.hk-bar.us .seg7 i.on{background:var(--gold)}
+.hk-bar.us .seg7 i.on{background:var(--hk-accent)}
 .hk-bar.them .seg7 i.on{background:#FF9AA4}
 .hk-tricks{display:flex;justify-content:center;gap:var(--space-5);padding:10px 16px;border-radius:18px;background:var(--surface-sunk);width:100%;box-sizing:border-box}
 .hk-tricks div{display:grid;justify-items:center}
@@ -175,29 +201,29 @@ body.hokm .sheet{color:var(--ink)}
 .hk-pile .hk-back.deck{box-shadow:2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.25),0 8px 16px rgba(0,0,0,.35)}
 .hk-pile .hk-card.drawn{transition:filter .25s}
 .hk-pile .hk-card.dim{filter:brightness(.6) saturate(.6)}
-.hk-pile .hk-card.ace{box-shadow:0 0 0 1px #ffe4a8,0 0 0 3px #ab8157,0 7px 18px #000a}
+.hk-pile .hk-card.ace{box-shadow:0 0 0 1px var(--hk-accent),0 0 0 3px var(--hk-border),0 7px 18px #000a}
 .hk-stage{position:absolute;inset:0;display:grid;place-items:center;z-index:60;pointer-events:none}
-.hk-ceremony{position:relative;box-sizing:border-box;isolation:isolate;text-align:center;color:#fff4de;
+.hk-ceremony{position:relative;box-sizing:border-box;isolation:isolate;text-align:center;color:#f2fafb;
   animation:hk-ceremony-in .28s cubic-bezier(.2,.8,.2,1) both}
 .hk-ceremony::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:18px;
-  background:radial-gradient(ellipse at 50% 0%,#332c22,#151a1b 67%,#121617);
-  border:1px solid #867251;box-shadow:inset 0 0 0 3px #101414a0,0 10px 24px #0006}
+  background:radial-gradient(ellipse at 50% 0%,var(--hk-raised),var(--hk-surface) 75%);
+  border:1px solid var(--hk-border);box-shadow:inset 0 0 0 3px #0a111480,0 10px 24px #0006}
 .hk-ceremony::after{content:"";position:absolute;top:0;left:25%;right:25%;height:1px;z-index:-1;
-  background:linear-gradient(90deg,transparent,#ffe8b1 50%,transparent);
+  background:linear-gradient(90deg,transparent,var(--hk-accent) 50%,transparent);
   animation:hk-sheen .66s .16s ease-out both}
 @keyframes hk-ceremony-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
 @keyframes hk-sheen{from{opacity:0;transform:scaleX(.2)}}
 .hk-crowned,.hk-choosing,.hk-reveal{width:172px;padding:13px 10px;display:grid;justify-items:center;gap:6px}
-.hk-crowned .kick{font-size:11.5px;font-weight:700;color:#e3cda8}
+.hk-crowned .kick{font-size:11.5px;font-weight:700;color:var(--hk-accent)}
 .hk-investiture{position:relative;display:grid;place-items:center;margin-top:3px;padding:5px 15px 3px 0}
 .hk-investiture::before{content:"";position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(ellipse,#ad8b4942,transparent 71%)}
+  background:radial-gradient(ellipse,color-mix(in srgb,var(--hk-accent) 20%,transparent),transparent 71%)}
 .hk-investiture .avatar,.hk-choosing .avatar{--size:55px}
 .hk-investiture .hk-seal{position:absolute;right:-7px;top:-3px;width:31px;height:31px;
   animation:hk-seal-set .35s .12s cubic-bezier(.2,.7,.2,1) both}
 @keyframes hk-seal-set{from{opacity:0;transform:translateY(-7px) scale(1.13) rotate(-8deg)}}
 .hk-crowned b,.hk-reveal b{font:800 17px/24px var(--font-peyda)}
-.hk-crowned small,.hk-reveal small{font-size:12px;line-height:18px;color:#d4cbba}
+.hk-crowned small,.hk-reveal small{font-size:12px;line-height:18px;color:var(--hk-quiet)}
 .hk-stage.leaving .hk-seal{visibility:hidden}
 .hk-stage.leaving .hk-ceremony{animation:hk-ceremony-out .23s ease both}
 @keyframes hk-ceremony-out{to{opacity:0;transform:translateY(-3px)}}
@@ -205,31 +231,49 @@ body.hokm .sheet{color:var(--ink)}
 
 .hk-choosing{padding-top:17px}
 .hk-choosing b{font:800 14px/21px var(--font-peyda)}
-.hk-suitline{display:flex;gap:11px;margin-top:3px;padding:6px 12px;border-top:1px solid #c5a77e55;color:#d5bb90;direction:ltr}
+.hk-suitline{display:flex;gap:11px;margin-top:3px;padding:6px 12px;border-top:1px solid var(--hk-border);color:var(--hk-accent);direction:ltr}
 .hk-suitline svg{width:12px;height:12px}
 
-.hk-pick{width:202px;padding:11px;display:grid;gap:8px;pointer-events:auto}
+.hk-pick{width:230px;padding:11px;display:grid;gap:8px;pointer-events:auto}
 .hk-center:has(.hk-pick){z-index:5}
 .hk-pile:has(.hk-pick){position:absolute;left:50%;top:50%;translate:-50% -50%}
 @media (max-height:650px){
   .hk-pile:has(.hk-pick){margin-top:4px}
   .hk-table:has(.hk-pick) .hk-me{opacity:0;pointer-events:none;visibility:hidden}
 }
-.hk-pick header{display:flex;align-items:center;justify-content:center;gap:7px;text-align:start}
-.hk-pick .pick-cr{width:29px;height:29px;flex:none}
+.hk-pick header{display:flex;align-items:center;gap:8px;text-align:start;padding-inline:1px}
+.hk-pick .pick-cr{width:27px;height:27px}
 .hk-pick h2{font:800 15px/21px var(--font-peyda)}
-.hk-pick p{font-size:11px;line-height:16px;color:#d4cbba}
+.hk-pick-hand{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;min-height:29px;
+  padding:4px 6px;border-radius:9px;background:color-mix(in srgb,#080d12 46%,var(--hk-surface));
+  font-size:10px;color:var(--hk-quiet);text-align:start}
+.hk-pick-ranks{display:flex;justify-content:flex-end;gap:3px}
+.hk-pick-rank{min-width:24px;height:21px;padding-inline:2px;box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;gap:1px;
+  border-radius:4px;background:var(--hk-paper);color:#15252d;font:750 11px/1 system-ui}
+.hk-pick-rank svg{width:9px;height:9px}
+.hk-pick-rank.muted{opacity:.55}
+.hk-pick-rank.selected{outline:1px solid var(--hk-accent);outline-offset:1px;background:var(--hk-accent)}
 .hk-pick .suits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.hk-pick .suits button{min-height:max(44px,calc(44px / var(--pile,1)));border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px;
-  border:1px solid #af9a78;background:#f0e5cf;color:#251e18;font-size:12px;font-weight:800}
-.hk-pick .suits button svg{width:19px;height:19px}
-.hk-pick .suits button[aria-pressed="true"]{background:#ffdf9f;border-color:#fff2c9;box-shadow:inset 0 0 0 1.5px #684a27}
-.hk-pick .suits button:focus-visible{outline:2px solid #fff4d8;outline-offset:2px}
-.hk-pick .ok{min-height:40px;border-radius:9px;--bg:#e6c58d;--fg:#251b11;--edge:#8b6a45;font-size:13px}
+.hk-suit-tile{min-height:max(49px,calc(44px / var(--pile,1)));position:relative;display:grid;
+  grid-template-columns:26px minmax(0,1fr);align-items:center;gap:5px;text-align:start;padding:4px;
+  border-radius:9px;border:1px solid var(--hk-border);background:var(--hk-raised);color:var(--hk-paper)}
+.hk-suit-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--hk-paper)}
+.hk-suit-icon svg{width:17px;height:17px}
+.hk-suit-copy{display:grid;gap:1px}
+.hk-suit-copy b{font:800 12px/1.2 var(--font-peyda)}
+.hk-suit-copy small{color:var(--hk-quiet);font-size:10px;line-height:1.25}
+.hk-suit-check{position:absolute;inset-inline-end:3px;top:3px;display:none;color:var(--hk-accent)}
+.hk-suit-check svg{width:10px;height:10px;display:block}
+.hk-suit-tile[aria-pressed="true"]{border-color:var(--hk-accent);background:color-mix(in srgb,var(--hk-accent) 18%,var(--hk-raised));
+  box-shadow:inset 0 0 0 1px var(--hk-accent)}
+.hk-suit-tile[aria-pressed="true"] .hk-suit-check{display:block}
+.hk-suit-tile:focus-visible{outline:2px solid var(--hk-paper);outline-offset:2px}
+.hk-pick .ok{min-height:max(39px,calc(42px / var(--pile,1)));border-radius:9px;
+  --bg:var(--hk-accent);--fg:var(--hk-accent-ink);--edge:var(--hk-border);font-size:13px}
 .hk-pick .ok:disabled{opacity:.55}
 
 .hk-reveal .big{position:relative;display:grid;place-items:center;width:57px;height:57px;border-radius:16px;
-  background:linear-gradient(145deg,#fff7e2,#e3d3b3);box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px #9d7b4c,0 5px 12px #0007}
+  background:linear-gradient(145deg,#fff,var(--hk-paper));box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px var(--hk-border),0 5px 12px #0007}
 .hk-reveal .big svg{width:32px;height:32px}
 .hk-reveal.depart::before,.hk-reveal.depart::after,.hk-reveal.depart :is(b,small){opacity:0;transition:opacity .2s ease}
 @media (prefers-reduced-motion:reduce){
@@ -249,7 +293,7 @@ body.hokm .sheet{color:var(--ink)}
 /* در جعبه */
 .hk-end .e-hd{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:#fff;
   margin:0 -16px 4px;padding:calc(24px + var(--sa-t,0px) + var(--csa-t,0px)) 18px 26px;border-radius:0 0 30px 30px;
-  background:radial-gradient(90% 70% at 50% 28%,var(--glow,rgba(245,196,81,.32)),transparent 70%),
+  background:radial-gradient(90% 70% at 50% 28%,var(--glow,color-mix(in srgb,var(--hk-accent) 25%,transparent)),transparent 70%),
     radial-gradient(130% 120% at 50% 30%,var(--f2,#1E6B3A) 0%,var(--f3,#0F3F1D) 70%,#06140b 100%);
   box-shadow:0 12px 26px -18px rgba(0,0,0,.6)}
 .hk-end.lose .e-hd{--glow:rgba(140,170,255,.16)}
@@ -257,7 +301,7 @@ body.hokm .sheet{color:var(--ink)}
 .hk-end.draw .e-hd{--glow:rgba(255,255,255,.14)}
 /* نور چرخان پشت مدال */
 .hk-end .e-rays{position:absolute;left:50%;top:calc(76px + var(--sa-t,0px) + var(--csa-t,0px));width:760px;height:760px;margin:-380px 0 0 -380px;z-index:-1;pointer-events:none;opacity:.55;
-  background:repeating-conic-gradient(from 0deg,rgba(255,226,154,.22) 0 9deg,transparent 9deg 24deg);
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--hk-accent) 18%,transparent) 0 9deg,transparent 9deg 24deg);
   -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 28%,transparent 62%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 28%,transparent 62%);
   animation:hke-spin 26s linear infinite}
 @keyframes hke-spin{to{transform:rotate(360deg)}}
@@ -268,24 +312,24 @@ body.hokm .sheet{color:var(--ink)}
 @keyframes hke-fall{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}8%{opacity:1}
   50%{transform:translate(var(--w),55vh) rotate(calc(var(--r) + 200deg))}100%{opacity:.9;transform:translate(calc(var(--w) * -.4),110vh) rotate(calc(var(--r) + 420deg))}}
 .hk-end .e-medal{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;
-  background:radial-gradient(circle at 35% 30%,#FFF1BF 0,#F5C451 38%,#C9901F 100%);box-shadow:none;
+  background:radial-gradient(circle at 35% 30%,var(--hk-paper) 0,var(--hk-accent) 38%,var(--hk-border) 100%);box-shadow:none;
   animation:hke-pop .7s cubic-bezier(.2,1.6,.4,1) .05s both}
-.hk-end .e-medal>span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#7A5200;background:radial-gradient(circle at 50% 40%,#FFE7A0,#EDB43C);box-shadow:none}
+.hk-end .e-medal>span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:var(--hk-accent-ink);background:radial-gradient(circle at 50% 40%,var(--hk-paper),var(--hk-accent));box-shadow:none}
 .hk-end .e-medal svg{width:44px;height:44px}
 .hk-end.lose .e-medal,.hk-end.draw .e-medal{background:radial-gradient(circle at 35% 30%,#E7ECF7 0,#9AA6C2 45%,#5D6886 100%);box-shadow:none}
 .hk-end.lose .e-medal>span,.hk-end.draw .e-medal>span{color:#3B4562;background:radial-gradient(circle at 50% 40%,#F1F4FA,#B9C3DA)}
 @keyframes hke-pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
 .hk-end .e-kick{font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.7)}
 .hk-end h1{margin:0;font-family:var(--font-rokh);font-size:40px;line-height:50px;font-weight:900}
-.hk-end.win h1{background:linear-gradient(180deg,#FFF7DA 0%,#FFD66B 55%,#F2A922 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;}
+.hk-end.win h1{background:linear-gradient(180deg,var(--hk-paper) 0%,var(--hk-accent) 65%,color-mix(in srgb,var(--hk-accent) 75%,var(--hk-border)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;}
 .hk-end .e-hd p{font-size:14px;line-height:22px;color:rgba(255,255,255,.85);max-width:300px}
 /* دو تیم */
 .hk-end .e-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:8px}
 .hk-end .e-tm{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px 12px;border-radius:22px;
   background:var(--surface);box-shadow:0 0 0 1px var(--line);min-width:0}
-.hk-end .e-tm.e-won{background:color-mix(in srgb,var(--gold) 12%,var(--surface));box-shadow:0 0 0 2px var(--gold)}
+.hk-end .e-tm.e-won{background:color-mix(in srgb,var(--hk-accent) 12%,var(--surface));box-shadow:0 0 0 2px var(--hk-accent)}
 .hk-end .e-rib{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;padding:2px 10px 2px 8px;border-radius:999px;
-  background:#F5C451;color:#3A2A00;font-size:11.5px;font-weight:800;white-space:nowrap}
+  background:var(--hk-accent);color:var(--hk-accent-ink);font-size:11.5px;font-weight:800;white-space:nowrap}
 .hk-end .e-rib svg{width:13px;height:13px}
 .hk-end .e-duo{display:flex;direction:ltr}
 .hk-end .e-duo .avatar{--size:46px;padding:3px}
@@ -301,7 +345,7 @@ body.hokm .sheet{color:var(--ink)}
 .hk-end .e-rw small{font-size:12px;color:var(--ink-muted)}
 .hk-end .e-rw .e-ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--acc-tint);color:var(--acc-deep)}
 .hk-end .e-rw .e-ic svg{width:22px;height:22px}
-.hk-end .e-rw.e-gold{background:var(--coin-tint);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--gold) 70%,transparent)}
+.hk-end .e-rw.e-gold{background:var(--coin-tint);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--hk-accent) 70%,transparent)}
 .hk-end .e-rw.e-gold b{font-family:var(--font-rokh);font-size:26px;line-height:32px;color:var(--coin-text);direction:ltr;text-align:right}
 .hk-end .e-coin{flex:none;animation:hke-coin 1.2s cubic-bezier(.3,1.4,.5,1) .7s both}
 .hk-end .e-coin .coin{display:block;width:46px;height:46px}
@@ -311,7 +355,7 @@ body.hokm .sheet{color:var(--ink)}
 /* آمار */
 .hk-end .e-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hk-end .e-stats>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.hk-end .e-stats .e-ic{color:var(--coin-text)}
+.hk-end .e-stats .e-ic{color:var(--acc-deep)}
 .hk-end .e-stats .e-ic svg{width:18px;height:18px;display:block}
 .hk-end .e-stats b{font-size:19px;font-weight:900;line-height:26px}
 .hk-end .e-stats small{font-size:11px;color:var(--ink-muted)}
@@ -361,13 +405,13 @@ body.hokm .sheet{color:var(--ink)}
 
 /* دست قبل: ۴ برگ دور قبل هر کدام سمت کسی که انداخته، با ترتیب و تاج برنده */
 .hk-last{position:absolute;inset:-6px -26px;z-index:70;border-radius:22px;background:rgba(4,18,12,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:pop-in .16s ease-out}
-.hk-last .t{position:absolute;top:8px;right:12px;font-size:12px;font-weight:800;color:#FFE08F}
+.hk-last .t{position:absolute;top:8px;right:12px;font-size:12px;font-weight:800;color:var(--hk-accent)}
 .hk-last .slot{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px}
-.hk-last .slot.win .hk-card{box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(0,0,0,.4)}
+.hk-last .slot.win .hk-card{box-shadow:0 0 0 3px var(--hk-accent),0 8px 18px rgba(0,0,0,.4)}
 .hk-last .slot>b{display:flex;align-items:center;gap:4px;max-width:104px;padding:0 7px 0 3px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:10.5px;line-height:18px;font-weight:700}
 .hk-last .slot>b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hk-last .no{flex:none;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14261C;font-style:normal;font-size:10px;line-height:1;font-weight:900}
-.hk-last .cr{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.hk-last .cr{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--hk-accent);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .hk-last .cr svg{width:13px;height:13px}
 
 /* جشن کوت */
