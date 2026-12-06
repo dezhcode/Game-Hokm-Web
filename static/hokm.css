@@ -98,9 +98,9 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
 @media (max-width:330px){.hk-table{--chat-w:44px}.hk-chat .lb{display:none}.hk-chat{padding:0;width:44px;justify-content:center}}
 
 /* دست بادبزنی */
-.hk-hand{position:relative;flex:none;height:150px;direction:ltr}
-.hk-hand .hk-card{left:calc(50% - 32px);bottom:14px;transform-origin:50% 520px;transform:rotate(var(--a,0deg)) translate(var(--jx,0px),calc(var(--y,0px) + var(--jy,0px)));transition:transform .24s cubic-bezier(.2,.8,.3,1),filter .2s,box-shadow .2s}
-.hk-hand .hk-back{left:calc(50% - 32px);bottom:14px;transform-origin:50% 520px}
+.hk-hand{position:relative;flex:none;height:150px;direction:ltr;--fan-pivot:clamp(410px,calc(100vw + 128px),520px)}
+.hk-hand .hk-card{left:calc(50% - 32px);bottom:14px;transform-origin:50% var(--fan-pivot);transform:rotate(var(--a,0deg)) translate(var(--jx,0px),calc(var(--y,0px) + var(--jy,0px)));transition:transform .24s cubic-bezier(.2,.8,.3,1),filter .2s,box-shadow .2s}
+.hk-hand .hk-back{left:calc(50% - 32px);bottom:14px;transform-origin:50% var(--fan-pivot)}
 /* سایه واقعی برگ های دست: نور از بالا راست، پس هر برگ روی برگ زیری (سمت چپش) سه لایه سایه
    می اندازد: خط تماس تیز و تیره درست کنار لبه، نیم سایه نرم، و سایه پخش محیطی. هر چه برگ بالاتر
    باشد (قابل بازی، در حال کشیدن) سایه دورتر، پخش تر و کم رنگ تر از لبه می شود؛ برگ های پایین
@@ -109,7 +109,7 @@ body.hokm .appbar-in{min-height:0;padding-block:var(--space-2) var(--space-2);ga
   box-shadow:var(--cin),-.5px 0 .5px rgba(0,0,0,.34),-2px 2px 4px rgba(0,0,0,.24),-7px 9px 14px -3px rgba(0,0,0,.24)}
 .hk-hand .hk-card.ok{--y:-24px;cursor:pointer;
   box-shadow:var(--cin),-.5px 0 .5px rgba(0,0,0,.26),-3px 5px 8px rgba(0,0,0,.22),-11px 18px 24px -4px rgba(0,0,0,.34),0 26px 30px -14px rgba(0,0,0,.35)}
-.hk-hand .hk-card.no{--y:10px;filter:brightness(.6) saturate(.6);
+.hk-hand .hk-card.no{--y:10px;filter:brightness(.75) saturate(.82);
   box-shadow:var(--cin),-.5px 0 .5px rgba(0,0,0,.4),-1.5px 1.5px 2.5px rgba(0,0,0,.28),-4px 5px 8px -2px rgba(0,0,0,.2)}
 .hk-hand .hk-card.drag{box-shadow:var(--cin),-1px 1px 1px rgba(0,0,0,.18),-6px 12px 16px rgba(0,0,0,.2),-18px 34px 40px -6px rgba(0,0,0,.36)!important}
 /* نور روی خود برگ: لبه بالا کمی روشن تر، پایین (نزدیک دست) کمی در سایه */

@@ -2,6 +2,16 @@
 :is(.cards-o,.cards-f) .hk-card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--card-art) center/100% 100% no-repeat}
 :is(.cards-o,.cards-f) .hk-back{background-size:100% 100%;background-position:center;background-repeat:no-repeat}
 :is(.cards-o,.cards-f) .hk-back i{display:none}
+:is(.cards-o,.cards-f) .hk-card :is(.pp,.ct,.gloss){display:none}
+.cards-o .hk-card[data-suit="0"]{--ix-ink:#87ebff}
+.cards-o .hk-card[data-suit="1"]{--ix-ink:#ff84b4}
+.cards-o .hk-card[data-suit="2"]{--ix-ink:#ffc87c}
+.cards-o .hk-card[data-suit="3"]{--ix-ink:#9cf4c6}
+.cards-f .hk-card[data-suit="0"]{--ix-ink:#164061}
+.cards-f .hk-card[data-suit="1"]{--ix-ink:#a32847}
+.cards-f .hk-card[data-suit="2"]{--ix-ink:#963b27}
+.cards-f .hk-card[data-suit="3"]{--ix-ink:#1d584d}
+.cards-o .hk-card{--ixf:system-ui,Arial,sans-serif;--ixw:750}
 .cards-o .hk-back{background-image:url("art/orbit/back.webp");border-color:#7885a8}
 .cards-f .hk-back{background-image:url("art/reef/back.webp");border-color:#f5efd7}
 .cards-o .hk-card[data-card="0"]{ --card-art:url("art/orbit/2-spades.webp") }

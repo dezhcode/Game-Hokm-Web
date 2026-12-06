@@ -6,6 +6,16 @@
 :is(.cards-r,.cards-z) .hk-card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--card-art) center/100% 100% no-repeat}
 :is(.cards-r,.cards-z) .hk-back{background-size:100% 100%;background-position:center;background-repeat:no-repeat;border-color:#e6dcb9}
 :is(.cards-r,.cards-z) .hk-back i{display:none}
+:is(.cards-r,.cards-z) .hk-card :is(.pp,.ct,.gloss){display:none}
+.cards-r .hk-card[data-suit="0"]{--ix-ink:#111a2c}
+.cards-r .hk-card[data-suit="1"]{--ix-ink:#9c2134}
+.cards-r .hk-card[data-suit="2"]{--ix-ink:#a34024}
+.cards-r .hk-card[data-suit="3"]{--ix-ink:#174630}
+.cards-z .hk-card[data-suit="0"]{--ix-ink:#152d58}
+.cards-z .hk-card[data-suit="1"]{--ix-ink:#a6143c}
+.cards-z .hk-card[data-suit="2"]{--ix-ink:#983423}
+.cards-z .hk-card[data-suit="3"]{--ix-ink:#145250}
+.cards-z .hk-card{--ixf:system-ui,Arial,sans-serif;--ixw:750}
 .cards-r .hk-back{background-image:url("art/royal/back.webp")}
 .cards-z .hk-back{background-image:url("art/mosaic/back.webp");border-color:#dbeae7}
 .cards-r .hk-card[data-card="0"]{ --card-art:url("art/royal/2-spades.webp") }
